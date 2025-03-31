@@ -6,9 +6,10 @@
         {
             var lengthValidator = new LengthValidator();
             var numericValidator = new NumericValidator();
-            var rangeValidator = new RangeValidator(1, 100);
+            var rangeValidator = new RangeValidator(1, 100000);
+            var integrityVlidator = new IntegrityValidator(); 
 
-            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
+            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator).SetNext(integrityVlidator);
 
             Console.WriteLine("Введите данные для валидации:");
             string inputData = Console.ReadLine();

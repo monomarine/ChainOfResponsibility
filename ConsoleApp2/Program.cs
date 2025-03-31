@@ -6,7 +6,8 @@
         {
             var lengthValidator = new LengthValidator();
             var numericValidator = new NumericValidator();
-            var rangeValidator = new RangeValidator(1, 100);
+            var rangeValidator = new RangeValidator(1, 100000000);
+            var specialSymbolsValidators = new SpecialSymbolsValidators();
 
             lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
 

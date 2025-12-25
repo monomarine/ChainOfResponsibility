@@ -6,9 +6,10 @@
         {
             var lengthValidator = new LengthValidator();
             var numericValidator = new NumericValidator();
-            var rangeValidator = new RangeValidator(1, 100);
+            var rangeValidator = new RangeValidator(1, 9999999);
+            var charValidator = new CharValidator('9');
 
-            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
+            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator).SetNext(charValidator);
 
             Console.WriteLine("Введите данные для валидации:");
             string inputData = Console.ReadLine();
@@ -18,6 +19,10 @@
             if (isValid)
             {
                 Console.WriteLine("Данные валидны.");
+            }
+            else
+            {
+                Console.WriteLine(" есть ошибки ");
             }
         }
     }

@@ -5,12 +5,11 @@
         static void Main(string[] args)
         {
             var lengthValidator = new LengthValidator();
-            var numericValidator = new NumericValidator();
-            var rangeValidator = new RangeValidator(1, 100);
+            var typeValidator = new TypeValidator();
 
-            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
+            lengthValidator.SetNext(typeValidator);
 
-            Console.WriteLine("Введите данные для валидации:");
+            Console.WriteLine("Введите данные для валидации (email или число):");
             string inputData = Console.ReadLine();
 
             bool isValid = lengthValidator.Validate(inputData);

@@ -22,7 +22,7 @@ namespace ConsoleApp2
             int number = int.Parse(data);
             if (number < _min || number > _max)
             {
-                Console.WriteLine($"Ошибка: Данные должны быть в диапазоне от до {_max}.");
+                Console.WriteLine($"Ошибка: Данные должны быть в диапазоне от {_min} до {_max}.");
                 return false;
             }
             return NextValidator?.Validate(data) ?? true;

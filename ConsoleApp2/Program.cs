@@ -6,9 +6,10 @@
         {
             var lengthValidator = new LengthValidator();
             var numericValidator = new NumericValidator();
+            var evenNumberValidator = new EvenNumberValidator(); //новый валидатор на проверку четности числа
             var rangeValidator = new RangeValidator(1, 100);
 
-            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
+            lengthValidator.SetNext(numericValidator).SetNext(evenNumberValidator).SetNext(rangeValidator);
 
             Console.WriteLine("Введите данные для валидации:");
             string inputData = Console.ReadLine();

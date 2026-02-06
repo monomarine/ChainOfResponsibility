@@ -4,16 +4,18 @@
     {
         static void Main(string[] args)
         {
-            var lengthValidator = new LengthValidator();
+			var notEmptyValidator = new NotEmptyValidator();
+			var lengthValidator = new LengthValidator();
             var numericValidator = new NumericValidator();
             var rangeValidator = new RangeValidator(1, 100);
 
-            lengthValidator.SetNext(numericValidator).SetNext(rangeValidator);
+
+			notEmptyValidator.SetNext(lengthValidator).SetNext(numericValidator).SetNext(rangeValidator);
 
             Console.WriteLine("Введите данные для валидации:");
             string inputData = Console.ReadLine();
 
-            bool isValid = lengthValidator.Validate(inputData);
+            bool isValid = notEmptyValidator.Validate(inputData);
 
             if (isValid)
             {
